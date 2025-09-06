@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+	<head>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1" />
+		<title>Careers · Job Listings</title>
+		<meta name="color-scheme" content="light dark" />
+		<style>
+			:root {
+				--bg: #f5f5f7;
+				--panel: rgba(255, 255, 255, 0.65);
+				--text: #111114;
+				--text-subtle: #515154;
+				--border: rgba(0, 0, 0, 0.08);
+				--accent: #0071e3; /* Apple Blue */
+				--radius: 16px;
+				--shadow: 0 10px 30px rgba(0, 0, 0, 0.08);
+				--ring: 0 0 0 6px rgba(0, 113, 227, 0.15);
+				--chip-bg: rgba(17, 17, 20, 0.05);
+			}
+
+			@media (prefers-color-scheme: dark) {
+				:root {
+					--bg: #000000;
+					--panel: rgba(22, 22, 24, 0.6);
+					--text: #f5f5f7;
+					--text-subtle: #b0b0b3;
+					--border: rgba(255, 255, 255, 0.08);
+					--accent: #0a84ff;
+					--shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+					--chip-bg: rgba(245, 245, 247, 0.08);
+				}
+			}
+
+			* { box-sizing: border-box; }
+			html, body { height: 100%; }
+			body {
+				margin: 0;
+				font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "SF Pro Display", Segoe UI, Roboto, Helvetica, Arial, sans-serif;
+				background: radial-gradient(1200px 800px at 10% -10%, rgba(0, 113, 227, 0.06), transparent 40%),
+										radial-gradient(900px 600px at 110% 10%, rgba(52, 199, 89, 0.06), transparent 40%),
+										var(--bg);
+				color: var(--text);
+				-webkit-font-smoothing: antialiased;
+				-moz-osx-font-smoothing: grayscale;
+			}
+
+			.container {
+				width: min(1100px, 92vw);
+				margin: 0 auto;
+				padding: 24px 0 64px;
+			}
+
+			/* Top Nav */
+			.nav {
+				position: sticky;
+				top: 0;
+				z-index: 20;
+				backdrop-filter: saturate(180%) blur(16px);
+				-webkit-backdrop-filter: saturate(180%) blur(16px);
+				background: linear-gradient(180deg, rgba(255,255,255,0.7), rgba(255,255,255,0.35));
+				border-bottom: 1px solid var(--border);
+			}
+			@media (prefers-color-scheme: dark) {
+				.nav { background: linear-gradient(180deg, rgba(22,22,24,0.7), rgba(22,22,24,0.35)); }
+			}
+			.nav-inner {
+				width: min(1100px, 92vw);
+				margin: 0 auto;
+				display: flex;
+				align-items: center;
+				gap: 16px;
+				padding: 12px 0;
+			}
+			.logo {
+				width: 28px; height: 28px;
+				display: inline-grid; place-items: center;
+				border-radius: 8px;
+				background: linear-gradient(135deg, var(--accent), #7ac6ff);
+				color: white; font-weight: 700; font-size: 16px;
+				letter-spacing: -0.3px;
+				box-shadow: var(--shadow);
+			}
+			.brand { font-weight: 700; letter-spacing: -0.3px; }
+
+			/* Hero */
+			.hero {
+				display: grid;
+				gap: 16px;
+				padding: 28px 0 8px;
+			}
+			.title { font-size: clamp(28px, 5vw, 42px); letter-spacing: -0.5px; margin: 0; }
+			.subtitle { color: var(--text-subtle); margin: 0; font-size: 16px; }
+
+			/* Search Panel */
+			.search-panel {
+				margin-top: 18px;
+				display: grid; gap: 12px;
+				grid-template-columns: 1fr 180px 160px 120px;
+				padding: 14px;
+				border: 1px solid var(--border);
+				background: var(--panel);
+				border-radius: calc(var(--radius) + 4px);
+				backdrop-filter: blur(20px) saturate(160%);
+				-webkit-backdrop-filter: blur(20px) saturate(160%);
+				box-shadow: var(--shadow);
+			}
+			@media (max-width: 860px) {
+				.search-panel { grid-template-columns: 1fr; }
+			}
+			.field { position: relative; }
+			.input, .select, .button {
+				width: 100%;
+				height: 44px;
+				border-radius: 12px;
+				border: 1px solid var(--border);
+				background: rgba(255,255,255,0.65);
+				color: var(--text);
+				padding: 0 14px 0 40px;
+				font-size: 14px;
+				outline: none;
+				transition: 0.2s ease;
+			}
+			@media (prefers-color-scheme: dark) {
+				.input, .select, .button { background: rgba(28,28,30,0.6); }
+			}
+			.input:focus, .select:focus { box-shadow: var(--ring); }
+			.field .icon {
+				position: absolute; left: 12px; top: 50%; transform: translateY(-50%);
+				width: 18px; height: 18px; color: var(--text-subtle);
+				pointer-events: none;
+			}
+			.select { appearance: none; padding-left: 14px; }
+			.button {
+				display: inline-grid; place-items: center;
+				padding: 0 16px; font-weight: 600;
+				color: white; background: linear-gradient(180deg, var(--accent), #0a74d1);
+				border: none; cursor: pointer;
+			}
+			.button:hover { filter: brightness(1.05); }
+			.button:active { transform: translateY(1px); }
+
+			/* Jobs Grid */
+			.jobs {
+				margin-top: 26px;
+				display: grid;
+				grid-template-columns: 1fr;
+				gap: 14px;
+			}
+
+			.card {
+				border: 1px solid var(--border);
+				background: var(--panel);
+				backdrop-filter: blur(20px) saturate(160%);
+				-webkit-backdrop-filter: blur(20px) saturate(160%);
+				border-radius: var(--radius);
+				padding: 18px;
+				box-shadow: var(--shadow);
+				display: grid; gap: 10px;
+				transition: transform .12s ease, box-shadow .2s ease;
+			}
+			.card:hover { transform: translateY(-2px); box-shadow: 0 14px 40px rgba(0,0,0,0.12); }
+			.card-head { display: flex; align-items: center; gap: 12px; justify-content: space-between; }
+			.title-wrap { display: flex; gap: 10px; align-items: center; min-width: 0; }
+			.avatar {
+				width: 36px; height: 36px; border-radius: 10px;
+				display: grid; place-items: center; color: white; font-weight: 700;
+				background: linear-gradient(135deg, #1c1c1e, #3a3a3c);
+			}
+			.h3 { margin: 0; font-size: 18px; letter-spacing: -0.2px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+			.meta { color: var(--text-subtle); font-size: 13px; }
+			.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+			.chip {
+				font-size: 12px; padding: 6px 10px; border-radius: 999px; color: var(--text);
+				background: var(--chip-bg);
+				border: 1px solid var(--border);
+			}
+			.desc { color: var(--text-subtle); font-size: 14px; margin: 2px 0 6px; line-height: 1.5; }
+			.card-foot { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+			.salary { font-weight: 600; color: var(--text); }
+			.cta {
+				display: flex; gap: 8px; align-items: center;
+			}
+			.btn {
+				height: 36px; padding: 0 14px; border-radius: 999px;
+				border: 1px solid var(--border); background: rgba(255,255,255,0.6);
+				color: var(--text); font-weight: 600; cursor: pointer;
+				transition: 0.2s ease; display: inline-grid; place-items: center;
+			}
+			@media (prefers-color-scheme: dark) { .btn { background: rgba(28,28,30,0.6); } }
+			.btn:hover { transform: translateY(-1px); }
+			.btn-primary { color: white; border: none; background: linear-gradient(180deg, var(--accent), #0a74d1); }
+			.btn-ghost { background: transparent; }
+			.save[aria-pressed="true"] { background: rgba(255, 214, 10, 0.15); border-color: rgba(255, 214, 10, 0.4); }
+
+			/* Empty state */
+			.empty { text-align: center; color: var(--text-subtle); padding: 32px; border: 1px dashed var(--border); border-radius: var(--radius); }
+
+			.visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0, 0, 1px, 1px); white-space: nowrap; border: 0; }
+		</style>
+	</head>
+	<body>
+		<nav class="nav">
+			<div class="nav-inner">
+				<div class="logo" aria-hidden="true">J</div>
+				<div class="brand" aria-label="Brand">Careers</div>
+			</div>
+		</nav>
+
+		<div class="container">
+			<section class="hero" aria-labelledby="heading">
+				<h1 id="heading" class="title">Find your next role</h1>
+				<p class="subtitle">Thoughtfully crafted roles at modern teams. Clean, focused, and fast.</p>
+
+				<form id="filters" class="search-panel" role="search" aria-label="Job search filters">
+					<div class="field">
+						<svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+						<label class="visually-hidden" for="q">Search</label>
+						<input id="q" name="q" class="input" placeholder="Search roles, skills, company…" autocomplete="off" />
+					</div>
+					<div class="field">
+						<label class="visually-hidden" for="location">Location</label>
+						<select id="location" name="location" class="select">
+							<option value="">Any location</option>
+							<option>Remote</option>
+							<option>New York, NY</option>
+							<option>San Francisco, CA</option>
+							<option>London, UK</option>
+						</select>
+					</div>
+					<div class="field">
+						<label class="visually-hidden" for="type">Type</label>
+						<select id="type" name="type" class="select">
+							<option value="">Any type</option>
+							<option>Full-time</option>
+							<option>Contract</option>
+							<option>Internship</option>
+						</select>
+					</div>
+					<button class="button" type="submit">Search</button>
+				</form>
+			</section>
+
+			<section aria-live="polite" aria-busy="false" aria-label="Job results">
+				<div id="list" class="jobs">
+					<!-- Job Card Template Instances -->
+					<article class="card" tabindex="0" data-location="Remote" data-type="Full-time" data-search="Senior iOS Engineer SwiftUI Apple Pay Mobile Remote Fintech Payments">
+						<div class="card-head">
+							<div class="title-wrap">
+								<div class="avatar" aria-hidden="true"></div>
+								<div>
+									<h3 class="h3">Senior iOS Engineer</h3>
+									<div class="meta">Apple Pay • Remote • Full-time</div>
+								</div>
+							</div>
+							<div class="salary">$180k–$220k</div>
+						</div>
+						<div class="chips">
+							<span class="chip">SwiftUI</span>
+							<span class="chip">Combine</span>
+							<span class="chip">Payments</span>
+						</div>
+						<p class="desc">Build elegant, high‑performance mobile experiences used by millions. You care about details, accessibility, and polish.</p>
+						<div class="card-foot">
+							<div class="meta">Posted 2 days ago</div>
+							<div class="cta">
+								<button class="btn btn-primary apply" type="button">Apply</button>
+								<button class="btn btn-ghost save" type="button" aria-pressed="false" aria-label="Save job">Save</button>
+							</div>
+						</div>
+					</article>
+
+					<article class="card" tabindex="0" data-location="San Francisco, CA" data-type="Full-time" data-search="Product Designer Design Systems Prototyping Motion San Francisco">
+						<div class="card-head">
+							<div class="title-wrap">
+								<div class="avatar" aria-hidden="true">D</div>
+								<div>
+									<h3 class="h3">Product Designer</h3>
+									<div class="meta">Delight Labs • San Francisco, CA • Full-time</div>
+								</div>
+							</div>
+							<div class="salary">$150k–$185k</div>
+						</div>
+						<div class="chips">
+							<span class="chip">Design Systems</span>
+							<span class="chip">Prototyping</span>
+							<span class="chip">Motion</span>
+						</div>
+						<p class="desc">Craft cohesive, system‑driven interfaces with a premium look and feel. Partner closely with engineering to ship.</p>
+						<div class="card-foot">
+							<div class="meta">Posted 1 week ago</div>
+							<div class="cta">
+								<button class="btn btn-primary apply" type="button">Apply</button>
+								<button class="btn btn-ghost save" type="button" aria-pressed="false" aria-label="Save job">Save</button>
+							</div>
+						</div>
+					</article>
+
+					<article class="card" tabindex="0" data-location="London, UK" data-type="Contract" data-search="Frontend Engineer TypeScript React Performance Accessibility London">
+						<div class="card-head">
+							<div class="title-wrap">
+								<div class="avatar" aria-hidden="true">F</div>
+								<div>
+									<h3 class="h3">Frontend Engineer</h3>
+									<div class="meta">Feather • London, UK • Contract</div>
+								</div>
+							</div>
+							<div class="salary">£500/day</div>
+						</div>
+						<div class="chips">
+							<span class="chip">TypeScript</span>
+							<span class="chip">React</span>
+							<span class="chip">A11y</span>
+						</div>
+						<p class="desc">Ship fast, accessible web UIs with world‑class performance and craft. Love for details and subtle motion required.</p>
+						<div class="card-foot">
+							<div class="meta">Posted 3 days ago</div>
+							<div class="cta">
+								<button class="btn btn-primary apply" type="button">Apply</button>
+								<button class="btn btn-ghost save" type="button" aria-pressed="false" aria-label="Save job">Save</button>
+							</div>
+						</div>
+					</article>
+
+					<article class="card" tabindex="0" data-location="New York, NY" data-type="Internship" data-search="Data Science Intern ML Python NYC Research">
+						<div class="card-head">
+							<div class="title-wrap">
+								<div class="avatar" aria-hidden="true">S</div>
+								<div>
+									<h3 class="h3">Data Science Intern</h3>
+									<div class="meta">Studio • New York, NY • Internship</div>
+								</div>
+							</div>
+							<div class="salary">$35/hr</div>
+						</div>
+						<div class="chips">
+							<span class="chip">Python</span>
+							<span class="chip">ML</span>
+							<span class="chip">Pandas</span>
+						</div>
+						<p class="desc">Work on practical ML projects with mentorship. Ship analyses and small features to production each week.</p>
+						<div class="card-foot">
+							<div class="meta">Posted yesterday</div>
+							<div class="cta">
+								<button class="btn btn-primary apply" type="button">Apply</button>
+								<button class="btn btn-ghost save" type="button" aria-pressed="false" aria-label="Save job">Save</button>
+							</div>
+						</div>
+					</article>
+				</div>
+
+				<div id="empty" class="empty" hidden>No results. Try different filters.</div>
+			</section>
+		</div>
+
+		<script>
+			(function () {
+				const $ = (sel, el = document) => el.querySelector(sel);
+				const $$ = (sel, el = document) => Array.from(el.querySelectorAll(sel));
+
+				const form = $('#filters');
+				const q = $('#q');
+				const locationSel = $('#location');
+				const typeSel = $('#type');
+				const list = $('#list');
+				const empty = $('#empty');
+
+				function matches(text, query) {
+					if (!query) return true;
+					return text.toLowerCase().includes(query.trim().toLowerCase());
+				}
+
+				function filter() {
+					const query = q.value;
+					const loc = locationSel.value;
+					const typ = typeSel.value;
+					let visible = 0;
+					$$('.card', list).forEach(card => {
+						const hay = card.dataset.search || '';
+						const matchQ = matches(hay, query);
+						const matchL = !loc || card.dataset.location === loc;
+						const matchT = !typ || card.dataset.type === typ;
+						const show = matchQ && matchL && matchT;
+						card.style.display = show ? '' : 'none';
+						if (show) visible++;
+					});
+					empty.hidden = visible !== 0;
+				}
+
+				form.addEventListener('submit', (e) => { e.preventDefault(); filter(); });
+				q.addEventListener('input', filter);
+				locationSel.addEventListener('change', filter);
+				typeSel.addEventListener('change', filter);
+
+				// Save/Apply interactions
+				list.addEventListener('click', (e) => {
+					const btn = e.target.closest('button');
+					if (!btn) return;
+					if (btn.classList.contains('save')) {
+						const pressed = btn.getAttribute('aria-pressed') === 'true';
+						btn.setAttribute('aria-pressed', String(!pressed));
+						btn.textContent = !pressed ? 'Saved' : 'Save';
+					}
+					if (btn.classList.contains('apply')) {
+						// Lightweight feedback
+						btn.textContent = 'Applied';
+						btn.disabled = true;
+						setTimeout(() => { btn.textContent = 'Apply'; btn.disabled = false; }, 1800);
+					}
+				});
+
+				// Initial filter to respect default selects
+				filter();
+			})();
+		</script>
+	</body>
+</html>
+
